@@ -726,17 +726,17 @@ body:not([data-step="pattern"]):not([data-step="sew"]) #drawTog{display:none}
     <div class="panel" data-panel="design" hidden>
       <fieldset class="box" data-sec="size">
       <legend>Size and fit</legend>
+      <p class="hint">Tension inset starts at ⅛″, tested on a real bag: it pulls the bag taut without fighting the zipper. 3/16″ ran a little big. Change it if your fabric or straps need it.</p>
       <div class="grid2">
         <label class="fld"><span>Bag width <i class="uu"></i></span><input id="o-width" data-len="width" type="text" autocomplete="off" inputmode="decimal"></label>
         <label class="fld"><span>Tension inset <i class="uu"></i></span><input id="o-taut" data-len="taut" data-fine="1" data-zero="1" type="text" autocomplete="off" inputmode="decimal"></label>
         <label class="fld"><span>Seam allowance <i class="uu"></i></span><input id="o-sa" data-len="sa" data-fine="1" type="text" autocomplete="off" inputmode="decimal"></label>
         <label class="fld"><span>Bag bottom width at BB <i class="uu"></i></span><input id="o-gap" data-len="minGap" type="text" autocomplete="off" inputmode="decimal"></label>
         <label class="fld"><span>Bag nose width at head tube <i class="uu"></i></span><input id="o-front" data-len="frontMin" type="text" autocomplete="off" inputmode="decimal"></label>
-        <label class="fld"><span>Gusset seams, distance from corners <i class="uu"></i></span><input id="o-gus" data-len="gussetOffset" data-zero="1" type="text" autocomplete="off" inputmode="decimal"></label>
         <label class="fld" id="stStrapsRow" hidden><span>Straps on side 3 → 1</span><input id="o-ststraps" type="number" inputmode="numeric" min="0" max="4" step="1"></label>
       </div>
       <p class="hint" id="noseHint" hidden></p>
-      <p class="hint">Tension inset makes the bag smaller than the frame opening on every side so the straps pull it tight. 3/16″ pulled the test bags taut; a bigger inset pulls tighter. Both ends of the bag get a flat face instead of a point, since fabric can't be sewn into a sharp tip. Nose width and bottom width work the same way: each is the flat end's width, cut square across where the tubes come together. Gusset seams sit away from the corners so you never sew a seam and a corner turn at the same spot; set 0 to put them on the corners.</p>
+      <p class="hint">Tension inset makes the bag smaller than the frame opening on every side so the straps pull it tight. A bigger inset pulls tighter. Both ends of the bag get a flat face instead of a point, since fabric can't be sewn into a sharp tip. Nose width and bottom width work the same way: each is the flat end's width, cut square across where the tubes come together.</p>
       </fieldset>
 
       <fieldset class="box">
@@ -783,7 +783,7 @@ body:not([data-step="pattern"]):not([data-step="sew"]) #drawTog{display:none}
           <button type="button" data-choice="attach" data-val="ladder">Webbing ladder</button>
         </div>
         <div id="ladderBox" hidden>
-          <p class="hint">A length of <b>1½″ polyester webbing</b> runs along the gusset on every tube, stitched across every 1½″. Thread your straps through whichever gaps clear the bottle bosses and cable guides. Each length is centred on its side and stops short of the corners and the gusset seams.</p>
+          <p class="hint"><b>The most universal mount we've found:</b> it fits almost any frame, since you thread straps wherever the tubes are clear. A length of <b>1½″ polyester webbing</b> runs along the gusset on every tube, stitched across every 1½″. Thread your straps through whichever gaps clear the bottle bosses and cable guides. Each length is centred on its side and stops short of the corners and the gusset seams.</p>
           <p class="hint" id="ladderCount"></p>
         </div>
         <div id="velcroBox" style="display:flex;flex-direction:column;gap:10px">
@@ -801,20 +801,9 @@ body:not([data-step="pattern"]):not([data-step="sew"]) #drawTog{display:none}
         <legend>Gusset</legend>
         <div class="grid2">
           <label class="fld"><span>Extra length to trim <i class="uu"></i></span><input id="g-trim" data-len="gusset.trim" data-zero="1" type="text" autocomplete="off" inputmode="decimal"></label>
-          <label class="fld"><span>Added at each corner <i class="uu"></i></span><input id="g-ease" data-len="gusset.ease" data-fine="1" data-zero="1" type="text" autocomplete="off" inputmode="decimal"></label>
         </div>
-        <p class="warn" id="trimWarn" hidden>With 0 extra, C3 has no spare length. If the gusset comes up short at the last seam there's nothing to trim back to, which is how the first bag ran short.</p>
-        <p class="hint">The fabric takes extra length going round each corner. C3 is cut long and you trim it to fit as you sew the last seam.</p>
-        <div class="glog">
-          <b>Build log</b>
-          <p class="hint">After each build, enter the gusset length you actually used (the three pieces end to end, sew line to sew line, after trimming). The app works out the corner allowance for next time.</p>
-          <div class="grid2">
-            <label class="fld"><span>Pattern length <i class="uu"></i></span><input id="g-pat" type="text" readonly tabindex="-1"></label>
-            <label class="fld"><span>Length you used <i class="uu"></i></span><input id="g-used" type="text" inputmode="decimal" autocomplete="off"></label>
-          </div>
-          <p class="hint" id="g-res"></p>
-          <button class="ghost small" type="button" id="g-apply" hidden>Use it for the next build</button>
-        </div>
+        <p class="warn" id="trimWarn" hidden>With 0 extra, the strip has no spare length. If it comes up short when you close it there's nothing to trim back to, which is how earlier bags ran short.</p>
+        <p class="hint">The gusset is one long strip. Its tail is cut long on purpose, so it can't come up short going round the corners; you trim the extra when you close it</p>
       </fieldset>
 
       <fieldset class="box">
@@ -1127,11 +1116,11 @@ body:not([data-step="pattern"]):not([data-step="sew"]) #drawTog{display:none}
   const ZIP = { 5: { half: 5.6, sa: 6.35, teeth: 5 }, 8: { half: 6.35, sa: 9.525, teeth: 6.5 }, 10: { half: 7.1, sa: 9.525, teeth: 8 } };
   const PATCH = { base: 57.15, top: 31.75, h: 38.1, fold: 9.525, strap: 25.4 }; // trapezoid strap patch, finished size
   const DEFAULT_OPTS = { // round inch values so they read cleanly in either unit
-    width: 63.5, taut: 4.7625, sa: 12.7, minGap: 60.325, frontMin: 25.4, gussetOffset: 50.8,
+    width: 63.5, taut: 3.175, sa: 12.7, minGap: 60.325, frontMin: 25.4, gussetOffset: 50.8,
     zip: { top: true, off: 44.45, stop: 15.875, side: "drive", gauge: 8, flap: false, lower: true, lowerGap: 25.4, garage: true },
     divider: { style: "hinged", frac: 0.40, h: null, level: false, overlap: 38.1, gapEnds: 3.175 },
-    attach: "velcro",                  // "velcro" = one-wrap straps on patches; "ladder" = 1.5in webbing stitched every 1.5in
-    gusset: { trim: 50.8, ease: 0 },   // extra length cut on C3 and trimmed as you sew; length added at each corner
+    attach: "ladder",                  // "velcro" = one-wrap straps sewn into the plain-side gusset seam; "ladder" = 1.5in webbing stitched every 1.5in
+    gusset: { trim: 101.6, ease: 0 },   // extra length cut on the strip's tail and trimmed when you close it
     straps: null,                      // null = spaced automatically; else [{edge:"TT"|"HT"|"DT"|"ST", t:0..1}]
     pocket: { inside: false, inTop: 38.1, inH: 101.6, outside: false, outOff: 69.85, outDepth: 152.4 }
   };
@@ -1294,37 +1283,33 @@ body:not([data-step="pattern"]):not([data-step="sew"]) #drawTog{display:none}
       res.strapPts = strapPoints(sides, res.straps).map((s, i) => Object.assign(s, { i }));
     }
     if (ladderOn) { res.straps = { TT: 0, HT: 0, DT: 0, ST: 0, total: 0 }; res.strapPts = []; res.ladder = []; }
-    // ---- gussets: seams moved off the corners onto straight runs of tube ----
+    // ---- gusset: one long strip, started and closed at a START mark on the down tube ----
     // perimeter positions, starting at corner A and going A->B (TT), B->C (nose), C->D1 (DT), D1->D2 (BB), D2->A (ST)
     const order = ["TT", "HT", "DT", "BB", "ST"], start = {}; let acc = 0;
     for (const e of order) { start[e] = acc; acc += edges[e]; }
     const PER = acc, wrap = v => ((v % PER) + PER) % PER;
-    const go = Math.max(0, Math.min(o.gussetOffset ?? 50.8, edges.TT * .4, edges.DT * .4, edges.ST * .4));
-    res.gussetOffset = go;
-    const seams = [start.TT + go, start.DT + go, start.ST + go];         // on the top tube, down tube and seat tube
-    res.seamPts = seams.map(v => { const e = order.slice().reverse().find(k => start[k] <= v); const a = along(sides[e], (v - start[e]) / edges[e]); return { p: a.p, u: a.u }; });
+    // START mark: on the down tube, in the top compartment (between the nose corner and the shelf, if there is one), away from the corners
+    const dtTop = res.shelf ? Math.max(0, Math.min(edges.DT, arcPos(sides.DT, res.shelf[1]))) : edges.DT;
+    const smA = Math.min(76.2, edges.DT * .3), smB = Math.max(smA, dtTop - Math.min(76.2, dtTop * .3));
+    const sm = start.DT + (smA + smB) / 2;
+    res.gussetOffset = 0;
+    res.seamPts = [sm].map(v => { const a = along(sides.DT, (v - start.DT) / edges.DT); return { p: a.p, u: a.u }; });
     const corners = [{ v: 0, name: "seat tube / top tube" }, { v: start.HT, name: "top tube / nose" }, { v: start.DT, name: "nose / down tube" }, { v: start.BB, name: "down tube / bottom" }, { v: start.ST, name: "bottom / seat tube" }];
     if (noseChamfer) { const c1 = dist(BAG[K[1]], BAG[K[1] + 1]), c2 = c1 + dist(BAG[K[1] + 1], BAG[K[1] + 2]); corners.splice(2, 0, { v: start.HT + c1, name: "nose chamfer" }, { v: start.HT + c2, name: "nose chamfer" }); corners[1].name = "top tube / chamfer"; corners[4].name = "chamfer / down tube"; }
-    const gdef = [
-      { id: "C1", from: seams[0], to: seams[1], ends: ["top tube end", "down tube end"], name: dist(OPEN[N.corners[1]], OPEN[N.corners[2]]) < 8 ? "Gusset, top tube + nose" : "Gusset, top tube + head tube" },
-      { id: "C2", from: seams[1], to: seams[2], ends: ["down tube end", "seat tube end"], name: "Gusset, down tube + bottom" },
-      { id: "C3", from: seams[2], to: seams[0] + PER, ends: ["seat tube end", "top tube end"], name: "Gusset, seat tube" }];
+    const gdef = [{ id: "C", from: sm, to: sm + PER, ends: ["START end", "tail end"], name: "Gusset strip" }];
     const inG = (g, v) => { const L = g.to - g.from; let x = wrap(v - g.from); return x <= L + 1e-6 ? x : null; };
-    const GU = o.gusset || {}, ease = Math.max(0, GU.ease || 0), trim = Math.max(0, GU.trim ?? 50.8);
+    const GU = o.gusset || {}, ease = 0, trim = Math.max(0, GU.trim ?? 101.6);
     res.gussetEase = ease; res.gussetTrim = trim; res.gussetPattern = 0;
     for (const gd of gdef) {
       const L0 = gd.to - gd.from, m = [];
-      // corner ease: extra length at each corner the gusset turns, measured from your builds
       const cs = corners.map(c => inG(gd, c.v)).filter(x => x !== null && x > 1 && x < L0 - 1).sort((p, q) => p - q);
       const X = x => x + ease * cs.filter(c => c < x - 1e-6).length + (cs.some(c => Math.abs(c - x) < 1e-6) ? ease / 2 : 0);
-      const L1 = L0 + ease * cs.length, last = gd.id === "C3", L = L1 + (last ? trim : 0);
+      const L1 = L0 + ease * cs.length, last = true, L = L1 + trim;
       res.gussetPattern += L1; res.gussetCorners = (res.gussetCorners || 0) + cs.length;
-      for (const c of corners) { const x = inG(gd, c.v); if (x !== null && x > 1 && x < L0 - 1 && (go > 0 || (c.v !== 0 && c.v !== start.DT && c.v !== start.ST))) m.push({ kind: "fold", seg: [[X(x), 0], [X(x), W]], label: c.name }); }
+      for (const c of corners) { const x = inG(gd, c.v); if (x !== null && x > 1 && x < L0 - 1) m.push({ kind: "fold", seg: [[X(x), 0], [X(x), W]], label: c.name }); }
       for (const sp of res.strapPts) { const x0 = inG(gd, start[sp.edge] + sp.s); if (x0 !== null && x0 > 0 && x0 < L0) { const x = X(x0);
-        // trapezoid patch outline: wide base near the plain-side edge, narrow end toward the zip side where the strap leaves
-        const y0 = Math.max(3, (W - PATCH.h) / 2), y1 = y0 + PATCH.h, Tz = [[x - PATCH.base / 2, y0], [x + PATCH.base / 2, y0], [x + PATCH.top / 2, y1], [x - PATCH.top / 2, y1]];
-        Tz.forEach((a, i) => m.push({ kind: "patch", seg: [a, Tz[(i + 1) % 4]] }));
-        m.push({ kind: "strap", seg: [[x - PATCH.strap / 2, y1], [x - PATCH.strap / 2, W]] }, { kind: "strap", seg: [[x + PATCH.strap / 2, y1], [x + PATCH.strap / 2, W]] });
+        // strap mark at the plain-side edge (y = 0): the strap end gets sewn into that seam
+        m.push({ kind: "strap", seg: [[x - PATCH.strap / 2, 0], [x - PATCH.strap / 2, 19]] }, { kind: "strap", seg: [[x + PATCH.strap / 2, 0], [x + PATCH.strap / 2, 19]] });
       } }
       if (ladderOn) { // webbing ladder: one length per straight run of tube, centred, clear of corners and gusset seams
         const WEB = 38.1, PITCH = 38.1, CLEAR = 22, TAIL = 12.7, y0 = (W - WEB) / 2, y1 = y0 + WEB, bounds = [0, ...cs, L0];
@@ -1332,18 +1317,21 @@ body:not([data-step="pattern"]):not([data-step="sew"]) #drawTog{display:none}
         for (let bi = 0; bi < bounds.length - 1; bi++) {
           const a = bounds[bi], b = bounds[bi + 1], v = wrap(gd.from + (a + b) / 2), e = order.slice().reverse().find(k => start[k] <= v);
           if (e === "BB" || !sides[e]) continue;
-          const n = Math.floor((b - a - 2 * CLEAR) / PITCH + 1e-6); if (n < 1) continue;
-          const span = n * PITCH, xs = (a + b) / 2 - span / 2, xa = X(xs) - TAIL, xb = X(xs) + span + TAIL;
+          const ca = bi === 0 ? 25.4 + TAIL : CLEAR, cb = bi === bounds.length - 2 ? 25.4 + TAIL : CLEAR;
+          const n = Math.floor((b - a - ca - cb) / PITCH + 1e-6); if (n < 1) continue;
+          const span = n * PITCH, xs = (a + ca + b - cb) / 2 - span / 2, xa = X(xs) - TAIL, xb = X(xs) + span + TAIL;
           m.push({ kind: "webc", seg: [[xa, W / 2], [xb, W / 2]] }, { kind: "web", seg: [[xa, y0], [xb, y0]] }, { kind: "web", seg: [[xa, y1], [xb, y1]] }, { kind: "web", seg: [[xa, y0], [xa, y1]] }, { kind: "web", seg: [[xb, y0], [xb, y1]] });
           const s0 = wrap(gd.from + xs) - start[e], bars = [];
           for (let i = 0; i <= n; i++) { m.push({ kind: "bar", seg: [[X(xs) + i * PITCH, y0], [X(xs) + i * PITCH, y1]] }); bars.push(along(sides[e], Math.max(0, Math.min(1, (s0 + i * PITCH) / edges[e])))); }
           const pa = Math.max(0, s0 - TAIL), pb = Math.min(edges[e], s0 + span + TAIL);
-          res.ladder.push({ edge: e, piece: gd.id, n, len: span + 2 * TAIL, path: subPath(sides[e], pa, pb), bars, mid: along(sides[e], (s0 + span * (n > 5 ? .2 : .5)) / edges[e]) });
+          res.ladder.push({ edge: e, piece: gd.id, part: bi === 0 ? " (START end)" : bi === bounds.length - 2 ? " (tail end)" : "", n, len: span + 2 * TAIL, path: subPath(sides[e], pa, pb), bars, mid: along(sides[e], (s0 + span * (n > 5 ? .2 : .5)) / edges[e]) });
         }
       }
       if (res.fixedShelf) for (const [e, q] of [["DT", res.shelf[1]], ["ST", res.shelf[0]]]) { const x = inG(gd, start[e] + arcPos(sides[e], q)); if (x !== null && x > 0 && x < L0) m.push({ kind: "shelf", seg: [[X(x), 0], [X(x), W]] }); }
-      if (last && trim > 0) m.push({ kind: "trim", seg: [[L1, 0], [L1, W]] });
-      pieces.push({ id: gd.id, name: gd.name + (last && trim > 0 ? " + trim end" : ""), qty: 1, poly: rect(L, W), rect: true, marks: m, ends: gd.ends, planned: L1 });
+      m.push({ kind: "notch", seg: [[0, 0], [0, W]], label: "START" });
+      if (trim > 0) m.push({ kind: "trim", seg: [[L1, 0], [L1, W]] });
+      pieces.push({ id: gd.id, name: gd.name + (trim > 0 ? " + trim end" : ""), qty: 1, poly: rect(L, W), rect: true, marks: m, ends: gd.ends, planned: L1,
+        note: "cut lengthwise, parallel to the selvedge; short of fabric? sew shorter strips end to end first, then cut to length" });
     }
     // notches on the side panels where the gusset seams land
     const cB = centroid(BAG);
@@ -1353,16 +1341,9 @@ body:not([data-step="pattern"]):not([data-step="sew"]) #drawTog{display:none}
       let n = [-sp.u[1], sp.u[0]]; if ((cB[0] - sp.p[0]) * n[0] + (cB[1] - sp.p[1]) * n[1] < 0) n = [-n[0], -n[1]];
       p.marks.push({ kind: "notch", seg: [sp.p, add(sp.p, mul(n, 12))] });
     }
-    if (!ladderOn) { // strap reinforcement patch: trapezoid, folded edges, strap end sewn underneath with a box-and-X
-      const B2 = PATCH.base / 2, T2 = PATCH.top / 2, H = PATCH.h, sw = PATCH.strap / 2, sy0 = 5, sy1 = H - 4;
-      const P = [[-B2, 0], [B2, 0], [T2, H], [-T2, H]];
-      const box = [[-sw + 3, sy0], [sw - 3, sy0], [sw - 3, sy1], [-sw + 3, sy1]];
-      const mk2 = [];
-      box.forEach((a, i) => mk2.push({ kind: "stitch", seg: [a, box[(i + 1) % 4]] }));
-      mk2.push({ kind: "stitch", seg: [box[0], box[2]] }, { kind: "stitch", seg: [box[1], box[3]] });
-      mk2.push({ kind: "strap", seg: [[-sw, 2], [-sw, H]] }, { kind: "strap", seg: [[sw, 2], [sw, H]] });
-      res.patch = PATCH;
-      pieces.push({ id: "S", name: "Strap patch (trapezoid)", qty: res.straps.total, poly: P, marks: mk2, cut: offset(P, PATCH.fold) });
+    if (!ladderOn) for (const p of pieces) if (p.template) for (const sp of res.strapPts) {
+      let n = [-sp.u[1], sp.u[0]]; if ((cB[0] - sp.p[0]) * n[0] + (cB[1] - sp.p[1]) * n[1] < 0) n = [-n[0], -n[1]];
+      p.marks.push({ kind: "strap", seg: [add(sp.p, mul(sp.u, -PATCH.strap / 2)), add(add(sp.p, mul(sp.u, -PATCH.strap / 2)), mul(n, 12))] }, { kind: "strap", seg: [add(sp.p, mul(sp.u, PATCH.strap / 2)), add(add(sp.p, mul(sp.u, PATCH.strap / 2)), mul(n, 12))] });
     }
     if (res.flap) {
       pieces.push({ id: "D1", name: "Shelf flap, plain side (2 layers)", qty: 2, poly: rect(res.flap.len, res.flap.wid), rect: true, marks: [] });
@@ -1396,7 +1377,8 @@ body:not([data-step="pattern"]):not([data-step="sew"]) #drawTog{display:none}
     // bill of materials
     const fabricArea = pieces.reduce((s, p) => s + Math.abs(area(p.cut)) * p.qty, 0);
     const g = "#" + Z.gauge, bom = [];
-    bom.push(["Fabric (X-Pac VX21, 500D Cordura or similar)", `${(fabricArea * 1.35 / 1e6).toFixed(2)} m² ≈ ${Math.max(0.5, Math.ceil(fabricArea * 1.35 / (1524 * 914.4) * 4) / 4)} yd of 60″`]);
+    { const gs = pieces.find(p => p.id === "C"), runMm = Math.max(gs ? gs.cutW + 100 : 0, fabricArea * 1.35 / (1524 - (gs ? gs.cutH : 0)));
+      bom.push(["Fabric, your choice, 60″ / 150 cm wide (the gusset strip runs lengthwise)", `${(Math.ceil(runMm / 914.4 * 4) / 4).toFixed(2).replace(/\.?0+$/, "")} yd ≈ ${(Math.ceil(runMm / 100) / 10).toFixed(1)} m`]); }
     if (res.tz) bom.push([`${g} coil zipper chain, top`, `${Math.round(dist(...res.tz) + 35)} mm`]);
     if (res.bz) bom.push([`${g} coil zipper chain, lower`, `${Math.round(dist(...res.bz) + 35)} mm`]);
     if (res.outZip) bom.push([`#5 coil zipper chain, outside pocket`, `${Math.round(dist(...res.outZip) + 35)} mm`]);
@@ -1405,7 +1387,7 @@ body:not([data-step="pattern"]):not([data-step="sew"]) #drawTog{display:none}
     if (res.outZip) bom.push(["#5 slider with pull", "1"]);
     if (ladderOn) {
       const tot = res.ladder.reduce((s, r) => s + r.len, 0);
-      bom.push([`1½″ polyester webbing, ladder (${res.ladder.length} lengths)`, `${Math.ceil(tot)} mm`]);
+      bom.push([`1½″ polyester webbing, ladder (${res.ladder.length} lengths; wider works too, up to the bag width, so straps pull near each side)`, `${Math.ceil(tot)} mm`]);
       bom.push(["Straps to thread through the ladder", "your choice"]);
     } else bom.push(["1″ one-wrap hook-and-loop straps", `${res.straps.total} × 200 mm`]);
     if (res.flap) {
@@ -1673,21 +1655,9 @@ function syncDesignLive() {
   $("#strapHint").hidden = custom; $("#strapEditHint").hidden = !custom; $("#strapTools").hidden = !custom;
   $("#strapDel").disabled = !(custom && strapSel >= 0 && strapSel < S.opts.straps.length);
   $("#strapCount").textContent = R.straps.total + " straps";
-  $("#g-pat").value = boxVal(R.gussetPattern);
-  const used = S.gussetLog && S.gussetLog.used;
-  if (document.activeElement !== $("#g-used")) $("#g-used").value = used ? boxVal(used) : "";
-  const res = $("#g-res"), ap = $("#g-apply");
-  if (used && R.gussetCorners) {
-    const diff = used - R.gussetPattern, sug = Math.max(0, (R.gussetEase || 0) + diff / R.gussetCorners);
-    const same = Math.abs(sug - (R.gussetEase || 0)) < .8;
-    res.textContent = Math.abs(diff) < 2 ? "Spot on. The pattern matches what you used." : diff > 0 ? `You used ${fmt(diff)} more than the pattern. Spread over ${R.gussetCorners} corners, that's ${fmt(sug)} at each corner.` : `You used ${fmt(-diff)} less than the pattern.` + (same ? " The trim end takes care of that, so leave the corner allowance as it is." : ` That works out to ${fmt(sug)} at each corner.`);
-    ap.hidden = Math.abs(diff) < 2 || same; ap.dataset.v = sug;
-  } else { res.textContent = ""; ap.hidden = true; }
 }
 $("#d-h").addEventListener("input", e => { S.opts.divider.h = +e.target.value; save(); render(); });
 $$("[data-dh]").forEach(b => b.addEventListener("click", () => { const st = S.units === "in" ? IN / 8 : 2; S.opts.divider.h = (R.divH || 0) + st * +b.dataset.dh; save(); render(); }));
-$("#g-used").addEventListener("input", e => { const v = parseLenU(e.target.value); S.gussetLog = { used: v > 0 ? fromU(v) : null }; save(); syncDesignLive(); });
-$("#g-apply").addEventListener("click", e => { S.opts.gusset.ease = +e.target.dataset.v; S.gussetLog = { used: null }; save(); syncInputs(); render(); toast("Corner allowance set to " + fmt(S.opts.gusset.ease)); });
 let strapSel = -1;
 $("#strapAuto").addEventListener("click", () => { S.opts.straps = null; strapSel = -1; save(); render(); });
 $("#strapEdit").addEventListener("click", () => {
@@ -2605,24 +2575,26 @@ function sewStepsRaw() {
      `Pieces without a printed pattern (${R.pieces.filter(p => p.noPrint).map(p => p.id).join(", ")}) are plain rectangles: cut them by the sizes in the cut list.`],
     "Tools: walking foot if you have one, 90/14 needle for X-Pac (100/16 where you sew through four or more layers), V-69 bonded nylon thread, stitch length 3–3.5 mm. Use clips, not pins: pins leave holes in waterproof fabric.");
   add("cut", "Cut the fabric", ids.filter(i => i !== "A"),
-    [bIds.length ? `Cut the zip-side blanks (${bIds.join(", ")}) as rectangles from the cut list. Don't cut the zip-side panel yet: the zippers go in first.` : "Cut the zip-side panel from template A, pattern face up.",
+    [`Cut the gusset strip C first, so the panels can't use up the long run. Cut it lengthwise, along one edge of the fabric, parallel to the selvedge: it's ${fmt(R.pieces.find(p => p.id === "C").cutW)} long. Short of fabric? Sew shorter strips end to end into one continuous piece first, then cut it to length.`,
+     R.gussetTrim > 0.5 ? `The last ${fmt(R.gussetTrim)} past the orange trim line is spare length on purpose, so the strip can't come up short. You trim it off when you close the gusset.` : "With no extra length the strip has nothing to trim back to: cut it exactly to the line.",
+     "Mark the START line, the trim line and every corner fold mark on the wrong side.",
+     bIds.length ? `Cut the zip-side blanks (${bIds.join(", ")}) as rectangles from the cut list. Don't cut the zip-side panel yet: the zippers go in first.` : "Cut the zip-side panel from template A, pattern face up.",
      eIds.length ? `Cut the plain-side blanks (${eIds.join(", ")}) as rectangles. The plain side gets cut from them after its pocket zipper is in.` : "Cut the plain-side panel from template A with the pattern face down, so it's a mirror image of the zip side. Mark its corners, seam notches and any shelf or pocket lines on the wrong side.",
-     `Cut the gussets ${["C1", "C2", "C3"].join(", ")}. ` + (R.gussetTrim > 0.5 ? `C3 is ${fmt(R.gussetTrim)} longer than it needs to be; you trim it to fit as you sew.` : "C3 has no spare length, so cut all three to the line."),
-     "Cut the rest: " + (has("S") ? "strap patches S" : "the webbing lengths for the ladder") + (has("D1") ? ", shelf flaps D1 and D2" : "") + (has("D") ? ", the shelf D" : "") + (has("G") ? ", zipper garages G" : "") + (has("F") ? ", storm flap F" : "") + (has("P1") ? ", pocket P1" : "") + (has("P2") ? ", lining P2" : "") + ".",
-     `Seam allowance is ${sa} and is already included in every piece.`]);
+     (() => { const r = [R.ladder && "the webbing lengths for the ladder", has("D1") && "shelf flaps D1 and D2", has("D") && "the shelf D", has("G") && "zipper garages G", has("F") && "storm flap F", has("P1") && "pocket P1", has("P2") && "lining P2"].filter(Boolean); return r.length ? "Cut the rest: " + r.join(", ") + "." : ""; })(),
+     `Seam allowance is ${sa} and is already included in every piece.`].filter(Boolean));
   const EDGE_NM = { TT: "top tube", HT: "head tube", DT: "down tube", ST: "seat tube" };
-  if (R.ladder) add("ladder", "Sew the webbing ladder to the gussets", ["C1", "C2", "C3"],
-    [`Cut the 1½″ polyester webbing: ${R.ladder.map(r => `${r.piece} ${EDGE_NM[r.edge]} ${fmt(r.len)} (${r.n} gap${r.n === 1 ? "" : "s"})`).join("; ")}. Sear the cut ends so they can't fray.`,
-     "Do this while each gusset is still a flat strip, before the gussets are joined. Mark the webbing outline and every orange stitch bar on the right side (the outside) of the gusset.",
+  if (R.ladder) add("ladder", "Sew the webbing ladder to the gusset strip", ["C"],
+    [`Cut the 1½″ polyester webbing: ${R.ladder.map(r => `${EDGE_NM[r.edge]}${r.part || ""} ${fmt(r.len)} (${r.n} gap${r.n === 1 ? "" : "s"})`).join("; ")}. Sear the cut ends so they can't fray.`,
+     "Do this while the strip is still flat. Mark the webbing outline and every orange stitch bar on the right side (the outside) of the strip.",
      "Lay each length inside its dashed outline, centred on the dash-dot centre line. Hold it with basting tape or clips.",
      "Stitch straight across the webbing at every orange bar, edge to edge, back and forth three or four times to make a bar tack. The bars are 1½″ apart, and each length runs ½″ past its two end bars.",
-     "The gaps between the bar tacks are what your straps thread through. The webbing stops short of every corner fold and gusset seam, so the gusset still turns the corners and the seams stay flat."].map(mmText),
+     "The gaps between the bar tacks are what your straps thread through. The webbing stops short of every corner fold, and at least 1″ short of the START line and the trim line, so the gusset still turns the corners and the closing seam stays clear."].map(mmText),
     "The bar tacks take all the load. Use the same V-69 thread, and put a strip of scrap fabric behind the gusset if your fabric is light.");
-  else add("straps", "Make the strap patches", ["S"],
-    [`Cut ${R.straps.total} trapezoid patches (S) and ${R.straps.total} lengths of 1″ one-wrap hook-and-loop, 200 mm each. One-wrap sticks to itself, so a single strap per position does the job.`,
-     "Fold the ⅜″ allowance under on all four sides of each patch: the two long sides first, then the short ends, so the corners fold in neatly. Finger-press, or tack with a dab of fabric glue or basting tape.",
-     "The narrow end is 1¼″, just wider than the strap, so the strap comes out through it with a clean folded edge either side."].map(mmText),
-    R.straps.custom ? "You placed these straps yourself in the Design step; the marks on the gussets match." : "Strap positions avoid the corners. Shift a mark along the gusset if it lands on a bottle boss or cable guide, or place the straps yourself in the Design step.");
+  else add("straps", "Mark your strap points", ["A", "C"],
+    [`Hold template A up to the frame and check every strap mark (the pair of short lines on its edge). Each one should land on a clear stretch of tube, away from bottle bosses, cable guides and the zipper ends. Move any that don't in the Design step with "Place them myself".`,
+     "Transfer the marks to the plain-side panel and to the plain-side edge of the gusset strip. That's where each strap gets sewn into the seam.",
+     `Cut ${R.straps.total} lengths of 1″ one-wrap hook-and-loop, 200 mm each. One-wrap sticks to itself, so one strap per mark does the job.`].map(mmText),
+    "The webbing ladder is the most universal mount we've found: it lets you put straps wherever your frame allows. Switch to it in the Design step if your frame is busy.");
   if (bIds.length) {
     const z = [];
     const pairs = R.tz && R.bz ? `${bIds[0]} and ${bIds[1]} with the top zipper, then ${bIds[1]} and ${bIds[2]} with the lower zipper` : `${bIds[0]} and ${bIds[1]}`;
@@ -2660,28 +2632,23 @@ function sewStepsRaw() {
     `The shelf sits ${fmt(R.divH)} up the seat tube, with the lower zipper ${fmt(R.bzOff)} below it.`);
   if (R.fixedShelf) add("shelf", "Fixed divider shelf", ["D"],
     ["Fold the seam allowance under on both long edges of D. Topstitch one long edge to the plain-side panel along the shelf line, the other to the zip side along its shelf line.",
-     "The short ends get sewn into the gusset seams at the shelf marks on C2 and C3. Heads-up: once the shelf is in, the lower compartment is a closed tube and can't be turned to sew it on a home machine. The Velcro split shelf avoids that."]);
-  const off = R.gussetOffset > 1;
-  add("gusset", "Join the gussets, leaving one seam open", ["C1", "C2", "C3"],
-    [`Sew C1's down tube end to C2's down tube end, and C2's seat tube end to C3's seat tube end. Right sides together, ${sa} seams.`,
-     (R.gussetTrim > 0.5 ? `Leave the seam between C3 and C1 open for now. C3 has ${fmt(R.gussetTrim)} extra at that end, past the orange trim line; it gets cut to fit when you sew the gusset in.` : "Leave the seam between C3 and C1 open for now. You close it once the gusset is sewn most of the way round the panel."),
-     off ? `The seams land ${fmt(R.gussetOffset)} along a straight tube, away from the corners, so each corner is a plain fold in one piece of fabric.` : "The seams land on the bag's corners.",
-     o.sa - 3.175 >= 1.5 ? `Snip ${fmt(o.sa - 3.175)} into the seam allowance at each fold mark, ⅛″ short of the sew line, so the gusset turns the corner cleanly.` : ""].filter(Boolean).map(mmText));
-  if (!R.ladder) add("strapson", "Sew the straps to the gussets", ["C1", "C2", "C3", "S"],
-    ["Lay the end of a strap on the right side of the gusset at each trapezoid mark, the strap running toward the narrow end and on out past the zip-side edge.",
-     "Put a patch over it, folded edges down, matching the trapezoid mark. The strap comes out through the narrow end.",
-     "Edgestitch all the way round the patch, 2 mm from the fold. Then sew the box-and-X shown on the patch pattern through the patch, the strap and the gusset.",
-     "Put a scrap of fabric or webbing on the inside of the gusset behind each patch before sewing, as a backing. The straps take all the load."]);
-  add("joinA", "Sew the gusset to the plain side, trimming to fit", ["C1", "C2", "C3", "A"],
-    ["Right sides together, start with C1's open top-tube end at its notch on the panel. Clip your way round, lining each gusset seam up with its notch and each fold mark with a panel corner.",
-     `Sew round at ${sa}, pivoting at each corner with the needle down. Stop about 4″ before you get back to the start.` + (R.fixedShelf ? " Catch the fixed shelf's short ends at the shelf marks." : ""),
-     (R.gussetTrim > 0.5 ? "Lay C3's long end over C1's start, flat against the panel, and mark where they meet on the seam line. Sew the C3–C1 seam there, trim off the extra, and finish sewing to the panel." : "Bring C3's end round to C1's start, flat against the panel. With no spare length the two ends should meet at the notch: sew the C3–C1 seam there, then finish sewing to the panel."),
-     "Write down the finished gusset length (all three pieces end to end along the seam line). Enter it in the Design step's build log so the next pattern comes out right."].map(mmText),
-    `Pattern gusset length: ${fmt(R.gussetPattern)}.`);
-  add("joinB", "Open the zippers, then sew the gusset to the zip side", ["C1", "C2", "C3", "A"],
+     "The short ends get caught in the gusset seams at the shelf marks on the strip. Heads-up: once the shelf is in, the lower compartment is a closed tube and can't be turned to sew it on a home machine. The Velcro split shelf avoids that."]);
+  const snip = o.sa - 3.175 >= 1.5 ? ` Snip ${fmt(o.sa - 3.175)} into the seam allowance at each fold mark as you reach it, ⅛″ short of the sew line, so the strip turns the corner cleanly.` : "";
+  add("joinB", "Open the zippers, then sew the strip to the zip side", ["C", "A"],
     ["Open every zipper at least halfway first. Otherwise you can't turn the bag right side out.",
-     `Clip the zip-side panel to the other edge of the gusset, right sides together, matching seams to notches and folds to corners. Sew all the way round at ${sa}.`,
+     "Right sides together, line the strip's START line up with the START notch on the zip-side panel's down tube. Start sewing 2″ past the notch.",
+     `Clip your way round, lining each fold mark up with a panel corner. Sew at ${sa}, pivoting at each corner with the needle down.` + snip + (R.fixedShelf ? " Catch the fixed shelf's short ends at the shelf marks." : ""),
+     "Stop 2″ before you get back to the notch. Leave the START end and the long tail hanging free.",
      "Where each zipper end crosses the seam you're sewing through four or more layers. Slow down, use the 100/16 needle, and turn the handwheel by hand over the bulk."].map(mmText));
+  add("joinA", "Sew the strip to the plain side", ["C", "A"],
+    ["Clip the plain-side panel to the other edge of the strip, right sides together, START line on the START notch and fold marks on the corners.",
+     R.ladder ? "" : "At each strap mark, slip a strap between the strip and the panel, its end level with the raw edges and the strap lying on the strip, pointing into the bag. It comes out of the seam when you turn the bag.",
+     `Sew round the same way at ${sa}: start 2″ past the notch and stop 2″ before it.` + (R.ladder ? "" : " Go back and forth over each strap two or three times: it takes the load.") + (R.fixedShelf ? " Catch the fixed shelf's short ends at the shelf marks." : "")].filter(Boolean).map(mmText),
+    "Both panels now have a 4″ opening at the notch, with the START end and the tail free.");
+  add("close", "Close the gusset", ["C"],
+    ["Bring the tail round to meet the START end. It's cut long on purpose, so you won't run short.",
+     "Sew the two ends together where the side walls lie flat: no crease in the side walls (too tight), no ripple in the gusset (too loose). Baste it first with a long stitch and check it right side out if you want to be sure.",
+     "Trim off the extra, then sew the 4″ openings closed on both panels, starting and stopping a little over the existing stitching."].map(mmText));
   add("finish", "Finish the seams", [],
     [`Trim the seam allowances to about ${fmt(o.sa * 0.6)}. Then bind them with ¾″ grosgrain or binding tape, or zigzag over them.`,
      "Trim off the corners, but don't cut into the stitching."].map(mmText),
@@ -2925,7 +2892,7 @@ function buildPdf(patternOnly = false, onlyIds = null, skipIds = null) {
   for (const [a, b] of R.bom) { doc.text(a, M, y); doc.text(b.replace(/(\d+(?:\.\d+)?) mm/g, (m, v) => S.units === "in" ? frac(+v) : m), PW - M, y, { align: "right" }); y += 5.2; }
   if (y > PH - M - 75) { doc.addPage(); y = M; }
   y += 5; doc.font(11, true); doc.text("Assembling the tiles", M, y); y += 6; doc.font(9.5);
-  y = doc.paragraph("All pieces are packed onto one large sheet split into pages; the page map after the sewing instructions shows where each page goes. Pages left blank are not printed. Trim each page along the dark border on its right and bottom edges where it says Trim, then lay it over the next page so it covers the grey overlap strip and the crosses line up. Tape it down. Solid black = cut line. Dashed green = sew line. Purple = shelf hinge, shelf line and stow strip. Blue = pocket lines and folds. " + (R.ladder ? "Black dash-dot = webbing centre line, thin dashed black = webbing outline, solid orange bars across it = where you stitch across the webbing. " : "Short black bars = strap positions. ") + "Orange ticks = where the gusset seams meet the panels. Dashed teal across the side panel = zipper centre lines, with teal ticks where they meet the edge: sew the zippers into the rectangular blanks first, then lay the template on the zippered fabric with these lines on the teeth and cut. Thin dashed teal = outside pocket zip (plain side). Dashed orange on C3 = trim line: the extra past it is cut off to fit as you sew. Dashed trapezoids on the gussets = strap patch positions. Cut the plain side with the template face down.", M, y, PW - 2 * M, 4.6);
+  y = doc.paragraph("All pieces are packed onto one large sheet split into pages; the page map after the sewing instructions shows where each page goes. Pages left blank are not printed. Trim each page along the dark border on its right and bottom edges where it says Trim, then lay it over the next page so it covers the grey overlap strip and the crosses line up. Tape it down. Solid black = cut line. Dashed green = sew line. Purple = shelf hinge, shelf line and stow strip. Blue = pocket lines and folds. " + (R.ladder ? "Black dash-dot = webbing centre line, thin dashed black = webbing outline, solid orange bars across it = where you stitch across the webbing. " : "Pairs of short black lines = strap positions, on the panel edge and the strip's plain-side edge. ") + "Orange tick = the START notch, where the gusset strip starts and closes. Dashed teal across the side panel = zipper centre lines, with teal ticks where they meet the edge: sew the zippers into the rectangular blanks first, then lay the template on the zippered fabric with these lines on the teeth and cut. Thin dashed teal = outside pocket zip (plain side). Dashed orange on C = trim line: the extra past it is cut off when you close the gusset. Cut the plain side with the template face down.", M, y, PW - 2 * M, 4.6);
   }
   // ---- pack every piece onto one sheet, then tile the sheet ----
   const placed = [];
@@ -3261,11 +3228,11 @@ var drawParts = null;
     T["Zippers"] = ([z.top && "top", z.lower && "lower"].filter(Boolean).join(" + ") || "none") + (z.top || z.lower ? `, #${z.gauge}, ${z.side} side` : "") + (z.top && z.flap ? ", flap" : "") + (z.garage ? ", garages" : "");
     T["Divider"] = o.divider.style === "none" ? "none" : (o.divider.style === "fixed" ? "fixed shelf" : "Velcro split shelf") + (R.divH ? `, ${fmt(R.divH)} up` : "");
     T["Frame attachment"] = o.attach === "ladder" ? `webbing ladder, ${(R.ladder || []).reduce((s, r) => s + r.n, 0)} gaps` : `${R.straps.total} Velcro straps, ${R.straps.custom ? "hand-placed" : "auto"}`;
-    T["Gusset"] = `trim ${fmt(o.gusset.trim ?? 50.8)} · corners +${fmt(o.gusset.ease || 0)}`;
+    T["Gusset"] = `one strip · extra ${fmt(o.gusset.trim ?? 101.6)}`;
     T["Pockets"] = [pk.inside && "inside slip", pk.outside && "outside zip"].filter(Boolean).join(" + ") || "none";
     T["Your frame"] = `head tube: ${S.junction.front === "gap" ? "apart" : "join"} · BB: ${S.junction.bb === "gap" ? "apart" : "join"}`;
     $$(".controls fieldset").forEach(fs => { const s = fs.querySelector(":scope > legend .sum"); if (s && T[fs._key] != null) s.textContent = S.shape === "free" && typeof tx === "function" ? tx(T[fs._key]) : T[fs._key]; });
-    $("#trimWarn").hidden = (o.gusset.trim ?? 50.8) > 0.5;
+    $("#trimWarn").hidden = (o.gusset.trim ?? 101.6) > 0.5;
     if (!helpInit) { helpInit = true; if (!S.photo) $$(".method").forEach(m => { m.classList.add("showHelp"); m._lab && m._lab(); }); }
   }
   const _sd = syncDesignLive; syncDesignLive = function () { const r = _sd.apply(this, arguments); try { summaries(); } catch (e) { console.error(e); } return r; };
@@ -3329,7 +3296,7 @@ var drawParts = null;
     if (!drag || !drag.k) return; if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 4) return;
     drag.moved = true; const q = svgPoint(e); if (!q) return; try { applyDrag(drag.k, stageX.inv(q)); } catch (err) { console.error(err); } render();
   });
-  const up = () => { if (!drag) return; const d = drag; drag = null; if (d.moved) { save(); syncInputs(); render(); } focusSec(d.part); };
+  const up = () => { if (!drag) return; const d = drag; drag = null; if (d.moved) { save(); syncInputs(); render(); } else focusSec(d.part); }; // a tap jumps to the settings; a drag stays put
   pv.addEventListener("pointerup", up); pv.addEventListener("pointercancel", () => { if (drag && drag.moved) { save(); syncInputs(); } drag = null; });
 
   // --- zoom to the end being edited while its box has focus ---

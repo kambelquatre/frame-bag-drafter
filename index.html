@@ -2022,16 +2022,16 @@ function setPhotoImage(url, fresh) {
   img.src = url;
 }
 // downscale to keep it light, then keep a copy in this browser so the overlay survives a reload
-// iPhone HEIC photos: let the browser try first (Safari opens them); if it can't, convert to JPG with heic2any, loaded only when needed
+// iPhone HEIC photos: let the browser try first (Safari opens them); if it can't, convert to JPG with heic-to (current libheif, reads new iPhone photos), loaded only when needed
 const isHeic = f => /image\/hei[cf]/i.test(f.type || "") || /\.hei[cf]$/i.test(f.name || "");
 let heicLib = null;
 function loadHeic() {
   return heicLib || (heicLib = new Promise((ok, no) => {
     // the page's id="exports" element shows up as a global "exports", which trips the library's module check, so hide it while loading
     const s = document.createElement("script"), done = () => { try { delete window.exports; } catch (e) {} };
-    s.src = "https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"; window.exports = undefined;
-    s.onload = () => { done(); window.heic2any ? ok(window.heic2any) : no(new Error("heic2any missing")); };
-    s.onerror = () => { done(); heicLib = null; no(new Error("heic2any failed to load")); };
+    s.src = "https://cdn.jsdelivr.net/npm/heic-to@1.6.7/dist/iife/heic-to.js"; window.exports = undefined;
+    s.onload = () => { done(); window.HeicTo ? ok(window.HeicTo) : no(new Error("heic-to missing")); };
+    s.onerror = () => { done(); heicLib = null; no(new Error("heic-to failed to load")); };
     document.head.appendChild(s);
   }));
 }
@@ -2048,7 +2048,7 @@ function readPhoto(blob, heic) {
     URL.revokeObjectURL(src);
     if (!heic) { toast("That file couldn't be opened as an image. Try a JPG or PNG."); return; }
     toast("Converting iPhone photo…");
-    loadHeic().then(h => h({ blob, toType: "image/jpeg", quality: 0.9 }))
+    loadHeic().then(h => h({ blob, type: "image/jpeg", quality: 0.9 }))
       .then(out => readPhoto(Array.isArray(out) ? out[0] : out, false))
       .catch(() => toast("Couldn't convert that HEIC photo. Export it as a JPG and try again."));
   };

@@ -633,7 +633,7 @@ body:not([data-step="pattern"]):not([data-step="sew"]) #drawTog{display:none}
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
           Take or choose a photo
         </label>
-        <input id="photoInput" type="file" accept="image/*" capture="environment" hidden>
+        <input id="photoInput" type="file" accept="image/*,.heic,.heif" capture="environment" hidden>
                 <ol class="pointKey" id="pointKey"></ol>
         <p class="hint" id="bendHint" hidden>Tube kinked or curved? Drag the <b>+</b> in the middle of that side onto the bend. Add as many as the shape needs. Double-tap a bend point, or select it and use the button, to remove it.</p>
         <label class="switch" id="snapRow" hidden><input type="checkbox" id="snapOn"><span></span>Snap dots to the tube edges when I let go</label>
@@ -2022,9 +2022,21 @@ function setPhotoImage(url, fresh) {
   img.src = url;
 }
 // downscale to keep it light, then keep a copy in this browser so the overlay survives a reload
-$("#photoInput").addEventListener("change", e => {
-  const f = e.target.files && e.target.files[0]; if (!f) return;
-  const src = URL.createObjectURL(f), tmp = new Image();
+// iPhone HEIC photos: let the browser try first (Safari opens them); if it can't, convert to JPG with heic2any, loaded only when needed
+const isHeic = f => /image\/hei[cf]/i.test(f.type || "") || /\.hei[cf]$/i.test(f.name || "");
+let heicLib = null;
+function loadHeic() {
+  return heicLib || (heicLib = new Promise((ok, no) => {
+    // the page's id="exports" element shows up as a global "exports", which trips the library's module check, so hide it while loading
+    const s = document.createElement("script"), done = () => { try { delete window.exports; } catch (e) {} };
+    s.src = "https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"; window.exports = undefined;
+    s.onload = () => { done(); window.heic2any ? ok(window.heic2any) : no(new Error("heic2any missing")); };
+    s.onerror = () => { done(); heicLib = null; no(new Error("heic2any failed to load")); };
+    document.head.appendChild(s);
+  }));
+}
+function readPhoto(blob, heic) {
+  const src = URL.createObjectURL(blob), tmp = new Image();
   tmp.onload = () => {
     const k = Math.min(1, 1800 / Math.max(tmp.naturalWidth, tmp.naturalHeight)), c = document.createElement("canvas");
     c.width = Math.round(tmp.naturalWidth * k); c.height = Math.round(tmp.naturalHeight * k);
@@ -2032,8 +2044,19 @@ $("#photoInput").addEventListener("change", e => {
     const url = c.toDataURL("image/jpeg", 0.86);
     URL.revokeObjectURL(src); S.checkTaped = {}; if (S.stash) for (const k in S.stash) if (S.stash[k]) { S.stash[k].photo = null; S.stash[k].checkTaped = {}; } setPhotoImage(url, true);
   };
-  tmp.onerror = () => toast("That file couldn't be opened as an image. Try a JPG or PNG.");
-  tmp.src = src; e.target.value = "";
+  tmp.onerror = () => {
+    URL.revokeObjectURL(src);
+    if (!heic) { toast("That file couldn't be opened as an image. Try a JPG or PNG."); return; }
+    toast("Converting iPhone photo…");
+    loadHeic().then(h => h({ blob, toType: "image/jpeg", quality: 0.9 }))
+      .then(out => readPhoto(Array.isArray(out) ? out[0] : out, false))
+      .catch(() => toast("Couldn't convert that HEIC photo. Export it as a JPG and try again."));
+  };
+  tmp.src = src;
+}
+$("#photoInput").addEventListener("change", e => {
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  readPhoto(f, isHeic(f)); e.target.value = "";
 });
 
 // geometry in photo pixels, ordered from corner 1
